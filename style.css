@@ -1,7 +1,7 @@
-*{box-sizing:border-box}html,body{margin:0;padding:0;background:#4d544a}body{overflow-x:hidden}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.frame{position:relative;overflow:hidden;width:100%;display:flex;justify-content:center;align-items:center}.canvas{position:absolute;flex-shrink:0;transform-origin:center center;overflow:hidden}.home{min-height:100svh}.el{position:absolute;transform-origin:center}.txt{display:flex;align-items:center;justify-content:center;white-space:normal;flex-direction:column}.txt a{display:block;width:100%;text-align:inherit}.crop{overflow:hidden}.group{overflow:visible}.click-target{display:block;cursor:pointer}.composition{position:absolute;transform-origin:top left;width:1366px;height:1339px}.mobile{display:none}.timer{display:flex;justify-content:center;align-items:flex-start;color:#000;font-family:"Times New Roman",serif;width:100%;height:100%;padding-top:8px;gap:12px}.timer .unit{display:flex;flex-direction:column;align-items:center;flex:0 0 auto}.timer .unit span,.timer b{font-size:76px;font-weight:400;line-height:1.04;font-variant-numeric:tabular-nums}.timer .unit small{font-size:24px;margin-top:16px;line-height:1.1}.mobile-back{position:absolute;bottom:20px;left:0;width:100%;font-family:YAFdtQi73Xs,sans-serif;font-size:12px;letter-spacing:4px;text-align:center}.desktop.detail,.desktop.count,.desktop.back{min-height:0}@media(max-width:720px){.desktop{display:none}.mobile{display:flex}.mobile.home{min-height:100svh}.mobile .timer{gap:6px;padding-top:0}.mobile .timer .unit span,.mobile .timer b{font-size:42px}.mobile .timer .unit small{font-size:14px;margin-top:9px}}@media(prefers-reduced-motion:no-preference){.detail .canvas{animation:appear .32s ease-out}@keyframes appear{from{opacity:.3}to{opacity:1}}}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#4d544a}body{overflow-x:hidden}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.frame{position:relative;overflow:hidden;width:100%;display:flex;justify-content:center;align-items:center}.canvas{position:absolute;flex-shrink:0;transform-origin:center center;overflow:hidden}.home{min-height:100svh}.el{position:absolute;transform-origin:center}.txt{display:flex;align-items:center;justify-content:center;white-space:normal;flex-direction:column}.txt a{display:block;width:100%;text-align:inherit}.crop{overflow:hidden}.group{overflow:visible}.click-target{display:block;cursor:pointer}.composition{position:absolute;transform-origin:top left;width:1366px;height:1339px}.mobile{display:none}.timer{display:flex;justify-content:center;align-items:flex-start;color:#000;font-family:"Times New Roman",serif;width:100%;height:100%;padding-top:8px;gap:12px}.timer .unit{display:flex;flex-direction:column;align-items:center;flex:0 0 auto}.timer .unit span,.timer b{font-size:76px;font-weight:400;line-height:1.04;font-variant-numeric:tabular-nums}.timer .unit small{font-size:24px;margin-top:16px;line-height:1.1}.mobile-back{position:absolute;bottom:20px;left:0;width:100%;font-family:YAFdtQi73Xs,sans-serif;font-size:12px;letter-spacing:4px;text-align:center}.desktop.detail,.desktop.count,.desktop.back{min-height:0}@media(max-width:720px){.desktop{display:none}.mobile{display:flex}.mobile.home{min-height:100svh}.mobile .timer{gap:6px;padding-top:0}.mobile .timer .unit span,.mobile .timer b{font-size:42px}.mobile .timer .unit small{font-size:14px;margin-top:9px}}
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}.desktop .txt{white-space:nowrap}.desktop .timer{gap:14px}.desktop .timer .unit span,.desktop .timer b{font-size:80px}.mobile .mobile-text{white-space:nowrap}.mobile.count .mobile-text:first-child{white-space:normal}
 
-/* A single reveal for the entire composition, not one fade per layer. */
+/* Preload complete compositions before starting their entrance animation. */
 .page-loader{display:none}
 html.is-loading{overflow:hidden}
 html.is-loading main{visibility:hidden}
@@ -9,6 +9,16 @@ html.is-loading .page-loader{position:fixed;inset:0;display:grid;place-content:c
 .loading-ring{width:24px;height:24px;border:1.5px solid rgba(254,253,250,.25);border-top-color:#fefdfa;border-radius:50%;animation:loadingSpin .8s linear infinite}
 .loading-label{font-family:Georgia,serif;font-size:13px;letter-spacing:.08em}
 @keyframes loadingSpin{to{transform:rotate(360deg)}}
-.detail .canvas{animation:none}
-@media(prefers-reduced-motion:no-preference){html.is-ready main{animation:wholePageReveal .28s ease-out both}@keyframes wholePageReveal{from{opacity:0}to{opacity:1}}}
+/* The original invitation's rise: 500 ms ease-out, 80 CSS px of vertical travel,
+   and staggered starts spanning one second, ordered from top to bottom. */
+@media(prefers-reduced-motion:no-preference){
+  html.is-ready .scene-queued:not(.scene-active) .rise-layer{opacity:0}
+  html.is-ready .scene-active .rise-layer{
+    animation:invitationRise 500ms cubic-bezier(.333333,.666667,.666667,1) var(--rise-delay,0ms) both;
+  }
+  @keyframes invitationRise{
+    from{opacity:0;translate:0 var(--rise-distance,80px)}
+    to{opacity:1;translate:0 0}
+  }
+}
 @media(prefers-reduced-motion:reduce){.loading-ring{animation:none}}
